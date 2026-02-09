@@ -1,26 +1,26 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { About } from './components/organisms/about'
+import { Contact } from './components/organisms/contact'
+import { Education } from './components/organisms/education'
+import { Experience } from './components/organisms/experience'
+import { Footer } from './components/organisms/footer'
+import { Hero } from './components/organisms/hero'
+import { Navbar } from './components/organisms/navbar'
+import { Skills } from './components/organisms/skills'
+import './index.css'
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="min-h-screen">
+      <Navbar />
+      <Hero />
+      <About />
+      <Experience />
+      <Skills />
+      <Education />
+      <Contact />
+      <Footer />
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
