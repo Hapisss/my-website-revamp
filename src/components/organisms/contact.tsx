@@ -120,7 +120,7 @@ export function Contact() {
                     </div>
 
                     {/* Contact Form */}
-                    <div className="glass rounded-2xl p-8">
+                    <div className="card">
                         <form onSubmit={handleSubmit} className="space-y-6">
                             <input
                                 type="text"
@@ -129,7 +129,7 @@ export function Contact() {
                                 required
                                 value={formData.name}
                                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                className="w-full px-4 py-3 rounded-xl bg-white/90 focus:bg-white focus:outline-none focus:ring-2 focus:ring-white/50 transition-all"
+                                className="form-field"
                             />
                             <input
                                 type="email"
@@ -138,7 +138,7 @@ export function Contact() {
                                 required
                                 value={formData.email}
                                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                className="w-full px-4 py-3 rounded-xl bg-white/90 focus:bg-white focus:outline-none focus:ring-2 focus:ring-white/50 transition-all"
+                                className="form-field"
                             />
                             <input
                                 type="text"
@@ -147,7 +147,7 @@ export function Contact() {
                                 required
                                 value={formData.subject}
                                 onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                                className="w-full px-4 py-3 rounded-xl bg-white/90 focus:bg-white focus:outline-none focus:ring-2 focus:ring-white/50 transition-all"
+                                className="form-field"
                             />
                             <textarea
                                 placeholder="Your Message"
@@ -156,7 +156,7 @@ export function Contact() {
                                 name='message'
                                 value={formData.message}
                                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                className="w-full px-4 py-3 rounded-xl bg-white/90 focus:bg-white focus:outline-none focus:ring-2 focus:ring-white/50 transition-all resize-y min-h-[120px]"
+                                className="form-field resize-y min-h-[120px]"
                             />
                             <button
                                 type="submit"

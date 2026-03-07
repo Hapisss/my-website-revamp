@@ -10,30 +10,31 @@
      COLORS - Purple gradient theme
      -------------------------------------------------------------------------- */
 
-  /* Primary Colors */
-  --color-primary-500: #667eea;
-  --color-primary-600: #5a6fd6;
-  --color-primary-700: #764ba2;
+  /* Primary Colors - Cyan spectrum */
+  --color-primary-500: #00D4FF;
+  --color-primary-600: #00B6DE;
+  --color-primary-700: #008AA8;
 
-  /* Accent Colors - Warm highlights */
-  --color-accent-yellow: #ffeaa7;
-  --color-accent-peach: #fab1a0;
+  /* Accent Colors - Soft blue highlights */
+  --color-accent-blue: #64ffda;
+  --color-accent-cyan: #00d4ff;
 
-  /* Neutral Colors */
-  --color-gray-50: #f8f9fa;
-  --color-gray-100: #f1f3f5;
-  --color-gray-200: #e9ecef;
-  --color-gray-300: #dee2e6;
-  --color-gray-400: #ced4da;
-  --color-gray-500: #888;
-  --color-gray-600: #666;
-  --color-gray-700: #555;
-  --color-gray-800: #333;
-  --color-gray-900: #1a1a1a;
+  /* Neutral Colors - Optimized for Dark Theme */
+  --color-gray-50: #E6F1FF;
+  --color-gray-100: #CCD6F6;
+  --color-gray-200: #A8B2D1;
+  --color-gray-300: #8892B0;
+  --color-gray-400: #495670;
+  --color-gray-500: #233554;
+  --color-gray-600: #112240;
+  --color-gray-700: #0A192F;
+  --color-gray-800: #020C1B;
+  --color-gray-900: #010812;
 
   /* Surface Colors */
-  --color-surface: #ffffff;
-  --color-surface-alt: #f8f9fa;
+  --color-surface: #0A192F;
+  --color-surface-alt: #112240;
+  --color-card: #112240;
 
   /* --------------------------------------------------------------------------
      TYPOGRAPHY
@@ -118,9 +119,11 @@
   /* --------------------------------------------------------------------------
      GRADIENTS
      -------------------------------------------------------------------------- */
-  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --gradient-accent: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
-  --gradient-glass: rgba(255, 255, 255, 0.1);
+  --gradient-primary: linear-gradient(135deg,rgba(0, 96, 115, 1) 0%, rgba(17, 34, 64, 1) 100%);
+  --gradient-accent: linear-gradient(135deg, #64ffda 0%, #00d4ff 100%);
+  --gradient-dark: radial-gradient(circle at center, #112240 0%, #0A192F 100%);
+  --gradient-glow: radial-gradient(circle, rgba(0, 212, 255, 0.15) 0%, transparent 70%);
+  --gradient-glass: rgba(10, 25, 47, 0.7);
 }
 
 /* ==========================================================================
@@ -142,8 +145,10 @@
   body {
     font-family: var(--font-sans);
     line-height: var(--leading-normal);
-    color: var(--color-gray-800);
+    color: var(--color-gray-300);
     background-color: var(--color-surface);
+    background-image: var(--gradient-dark);
+    background-attachment: fixed;
   }
 
   /* Section vertical spacing - creates gaps between sections */
@@ -166,10 +171,10 @@
 /* Nav Link with animated underline */
 @utility nav-link {
   position: relative;
-  color: var(--color-gray-800);
+  color: var(--color-gray-300);
   font-weight: 500;
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: all 0.3s ease;
 
   &::after {
     content: '';
@@ -178,7 +183,7 @@
     height: 2px;
     bottom: -5px;
     left: 0;
-    background: var(--gradient-primary);
+    background: var(--gradient-accent);
     transition: width 0.3s ease;
   }
 
@@ -217,7 +222,7 @@
     top: 0;
     bottom: 0;
     width: 3px;
-    background: var(--gradient-primary);
+    background: var(--gradient-accent);
     transform: translateX(-50%);
   }
 }
@@ -243,7 +248,8 @@
   position: absolute;
   width: 20px;
   height: 20px;
-  background: var(--gradient-primary);
+  background: var(--gradient-accent);
+  box-shadow: 0px 10px 30px 10px var(--color-gray-500);
   border-radius: 50%;
   top: 0;
 }
@@ -258,14 +264,15 @@
 
 /* Timeline Content Card */
 @utility timeline-content {
-  background: var(--color-surface);
+  background: var(--color-gray-500);
   padding: 2rem;
+  border: 2px solid var(--color-accent-cyan);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  transition: transform var(--transition-base);
+  box-shadow: 0px 10px 30px 10px var(--color-gray-500);
+  transition: all var(--transition-base);
 
   &:hover {
-    transform: translateY(-5px);
+    box-shadow: 0px 0px 30px 0px var(--color-primary-500);
   }
 }
 
@@ -335,22 +342,29 @@
 
 /* Glass Effect */
 @utility glass {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(10, 25, 47, 0.7);
   backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 212, 255, 0.1);
 }
 
 @utility glass-strong {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--color-gray-700);
   backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
 }
 
 /* Card Styles */
 @utility card {
-  background: var(--color-surface);
+  background: var(--color-gray-500);
   padding: var(--spacing-xl);
+  border: 2px solid var(--color-accent-cyan);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  transition: transform var(--transition-base);
+  box-shadow: 0px 10px 30px 10px var(--color-gray-500);
+  transition: all var(--transition-base);
+
+  &:hover {
+    box-shadow: 0px 0px 30px 0px var(--color-primary-500);
+  }
 }
 
 /* Skill Item */
@@ -364,13 +378,12 @@
   transition: all var(--transition-base);
 
   &:hover {
-    background: var(--gradient-primary);
-    color: white;
-    transform: translateX(5px);
+    background: var(--gradient-accent);
+    color: var(--color-gray-800);
   }
 
   &:hover i {
-    color: white;
+    color: var(--color-gray-800);
   }
 }
 
@@ -385,13 +398,12 @@
   transition: all var(--transition-base);
 
   &:hover {
-    background: var(--gradient-primary);
-    color: white;
-    transform: translateY(-2px);
+    background: var(--gradient-accent);
+    color: var(--color-gray-800);
   }
 
   &:hover i {
-    color: white;
+    color: var(--color-gray-800);
   }
 }
 
@@ -406,7 +418,7 @@
   font-weight: 700;
   text-align: center;
   margin-bottom: var(--spacing-2xl);
-  background: var(--gradient-primary);
+  background: var(--color-gray-50);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -426,13 +438,13 @@
 }
 
 @utility btn-primary {
-  background: rgba(255, 255, 255, 0.2);
-  color: white;
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: var(--color-primary-700);
+  color: var(--color-gray-50);
+  border: 1px solid var(--color-primary-500);
 
   &:hover {
-    background: rgba(255, 255, 255, 0.3);
-    transform: translateY(-2px);
+    background: var(--color-primary-600);
+    box-shadow: 0px 0px 30px 0px var(--color-primary-500);
   }
 }
 
@@ -448,13 +460,12 @@
 }
 
 @utility btn-solid {
-  background: var(--gradient-primary);
-  color: white;
+  background: var(--gradient-accent);
+  color: var(--color-gray-800);
   border: none;
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0px 10px 30px 10px var(--color-gray-500);
   }
 }
 
@@ -474,7 +485,6 @@
 
   &:hover {
     background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-3px);
   }
 }
 
@@ -482,13 +492,34 @@
 @utility icon-circle {
   width: 80px;
   height: 80px;
-  background: var(--gradient-primary);
+  background: var(--gradient-accent);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--color-gray-800);
   font-size: 2rem;
+}
+
+@utility form-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface-alt);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: var(--radius-md);
+  color: var(--color-gray-50);
+  transition: all var(--transition-base);
+
+  &::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-accent-cyan);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+    background: var(--color-gray-600);
+  }
 }
 
 /* Alt Background */
@@ -504,7 +535,7 @@
 /* Hover lift effect */
 @utility hover-lift {
   &:hover {
-    transform: translateY(-5px);
+    /* transform removed */
   }
 }
 
@@ -589,5 +620,79 @@
   .cert-item {
     padding: 0.625rem;
     gap: 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   HERO IMAGE STACKED BORDER
+   How this works:
+   1. The main container (.hero-image-stack) holds the image.
+   2. ::before and ::after create two dynamic boxes behind the image.
+   3. We use 'z-index: -1' to push them behind.
+   4. We use 'rotate' to tilt them for that premium "fan-out" effect.
+   ========================================================================== */
+
+@utility hero-image-stack {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  z-index: 1;
+
+  /* The First Layer (Deep Blue - rotated +5 degrees) */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-primary-500);
+    border-radius: 2rem;
+    transform: rotate(15deg);
+    z-index: -1;
+    box-shadow: 0px 10px 30px 10px var(--color-gray-500);
+  }
+
+  /* The Second Layer (Teal/Cyan - rotated -5 degrees) */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-primary-600);
+    border-radius: 2rem;
+    transform: rotate(-15deg);
+    z-index: -2;
+    box-shadow: 0px 10px 30px 10px var(--color-gray-500);
+  }
+
+  /* The Main Image Container */
+  .stack-inner {
+    width: 100%;
+    height: 100%;
+    background: var(--color-gray-900);
+    border: 8px solid var(--color-primary-700);
+    border-radius: 2rem;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Tablet sizing */
+@media (max-width: 768px) {
+  .hero-image-stack {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+/* Mobile sizing */
+@media (max-width: 480px) {
+  .hero-image-stack {
+    width: 250px;
+    height: 250px;
   }
 }

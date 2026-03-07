@@ -46,21 +46,21 @@ export function Education() {
                 {/* Education Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
                     {educationItems.map((item, index) => (
-                        <div key={index} className="card card-hover text-center">
+                        <div key={index} className="card text-center">
                             <div className="icon-circle mx-auto mb-6">
                                 <i className={item.icon}></i>
                             </div>
-                            <h3 className="text-xl font-semibold text-gray-800 mb-2">{item.degree}</h3>
+                            <h3 className="text-xl font-semibold text-gray-50 mb-2">{item.degree}</h3>
                             <h4 className="text-primary-500 font-medium mb-2">{item.school}</h4>
-                            <span className="text-gray-500 text-sm font-medium block mb-4">{item.date}</span>
-                            <p className="text-gray-600 leading-relaxed">{item.description}</p>
+                            <span className="text-gray-100 text-sm font-medium block mb-4">{item.date}</span>
+                            <p className="text-gray-300 leading-relaxed">{item.description}</p>
                         </div>
                     ))}
                 </div>
 
                 {/* Certifications */}
                 <div className="card">
-                    <h3 className="text-2xl font-semibold text-gray-800 text-center mb-6">
+                    <h3 className="text-2xl font-semibold text-gray-50 text-center mb-6">
                         Professional Certifications
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

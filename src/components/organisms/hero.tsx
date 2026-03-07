@@ -8,8 +8,8 @@ export function Hero() {
             <div className="container grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center min-h-screen py-8 md:py-0">
                 {/* Text Content */}
                 <div className="text-white text-center md:text-left order-2 md:order-1">
-                    <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-                        Hi, I'm <span className="accent-text">Hafizh</span>
+                    <h1 className="text-5xl sm:text-5xl md:text-5xl font-bold mb-4">
+                        Hi, I'm <span className="text-primary-600">Hafizh</span>
                     </h1>
                     {/* <h2 className="text-lg sm:text-xl font-medium mb-4 opacity-90">
                         Fullstack Web Developer
@@ -37,8 +37,10 @@ export function Hero() {
 
                 {/* Avatar */}
                 <div className="flex justify-center items-center order-1 md:order-2">
-                    <div className="w-48 h-48 sm:w-64 sm:h-64 md:w-[300px] md:h-[300px] rounded-full bg-white/10 flex items-center justify-center text-5xl sm:text-6xl md:text-[6rem] text-white/80 backdrop-blur-[10px] border-[3px] border-white/20">
-                        <img src={meImage} alt="Me" className="w-full h-full object-cover rounded-full" />
+                    <div className="hero-image-stack">
+                        <div className="stack-inner">
+                            <img src={meImage} alt="Me" />
+                        </div>
                     </div>
                 </div>
             </div>

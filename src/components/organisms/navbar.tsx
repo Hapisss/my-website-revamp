@@ -63,11 +63,18 @@ export function Navbar() {
     };
 
     return (
-        <nav className={`fixed top-0 left-0 right-0 z-50 bg-white bg-opacity-95 backdrop-blur-sm transition-shadow duration-300 ${isScrolled ? 'shadow-md' : ''}`}>
+        <nav className={`fixed top-0 left-0 right-0 z-50 glass-strong transition-shadow duration-300 ${isScrolled ? 'shadow-lg' : ''}`}>
             <div className="container h-16 flex justify-between items-center">
                 {/* Logo */}
-                <a href="#home" className="text-2xl font-bold gradient-text">
-                    Hapis
+                <a href="#home" className="flex items-center gap-2 group">
+                    <img 
+                        src="/favicon.svg" 
+                        alt="Logo" 
+                        className="w-8 h-8 transition-transform duration-300 group-hover:rotate-12" 
+                    />
+                    <span className="text-2xl font-bold accent-text">
+                        Hapis
+                    </span>
                 </a>
 
                 {/* Desktop Menu */}
@@ -76,7 +83,7 @@ export function Navbar() {
                         <a
                             key={link.href}
                             href={link.href}
-                            className={`nav-link text-gray-700 ${activeSection === link.href.replace('#', '') ? 'active' : ''}`}
+                            className={`nav-link text-gray-300 ${activeSection === link.href.replace('#', '') ? 'active' : ''}`}
                         >
                             {link.label}
                         </a>
@@ -89,14 +96,14 @@ export function Navbar() {
                     onClick={toggleMenu}
                     aria-label="Toggle menu"
                 >
-                    <span className={`w-6 h-0.5 bg-gray-800 transition-all duration-300 ${isMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
-                    <span className={`w-6 h-0.5 bg-gray-800 transition-all duration-300 ${isMenuOpen ? 'opacity-0' : ''}`}></span>
-                    <span className={`w-6 h-0.5 bg-gray-800 transition-all duration-300 ${isMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
+                    <span className={`w-6 h-0.5 bg-gray-100 transition-all duration-300 ${isMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
+                    <span className={`w-6 h-0.5 bg-gray-100 transition-all duration-300 ${isMenuOpen ? 'opacity-0' : ''}`}></span>
+                    <span className={`w-6 h-0.5 bg-gray-100 transition-all duration-300 ${isMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
                 </button>
             </div>
 
             {/* Mobile Menu */}
-            <div className={`md:hidden fixed left-0 right-0 top-16 bg-white shadow-lg transition-all duration-300 ${isMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
+            <div className={`md:hidden fixed left-0 right-0 top-16 glass-strong shadow-lg transition-all duration-300 ${isMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
                 <div className="container py-6 flex flex-col gap-4">
                     {navLinks.map((link) => (
                         <a
