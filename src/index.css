@@ -684,6 +684,8 @@
 /* Tablet sizing */
 @media (max-width: 768px) {
   .hero-image-stack {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
     width: 300px;
     height: 300px;
   }
@@ -692,6 +694,8 @@
 /* Mobile sizing */
 @media (max-width: 480px) {
   .hero-image-stack {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
     width: 250px;
     height: 250px;
   }
