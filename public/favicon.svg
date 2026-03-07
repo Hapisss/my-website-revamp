@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- background -->
+  <rect width="100" height="100" rx="22" fill="#6B6DD3"/>
+
+  <!-- goofy H -->
+  <g transform="rotate(-6 50 50)">
+    <rect x="25" y="20" width="12" height="60" rx="6" fill="#FDCFA4"/>
+    <rect x="63" y="20" width="12" height="60" rx="6" fill="#FDCFA4"/>
+    <rect x="25" y="45" width="50" height="12" rx="6" fill="#FDCFA4"/>
+  </g>
+</svg>
