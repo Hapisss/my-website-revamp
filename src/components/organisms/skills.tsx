@@ -16,6 +16,14 @@ const skillCategories: SkillCategory[] = [
             { icon: "fab fa-react", name: "React.js" },
             { icon: "fab fa-html5", name: "HTML5" },
             { icon: "fab fa-css3-alt", name: "CSS3" },
+            { icon: "fab fa-angular", name: "Angular" },
+        ]
+    },
+    {
+        title: "Backend Technologies",
+        skills: [
+            { icon: "fab fa-node-js", name: "NestJS" },
+            { icon: "fab fa-golang", name: "Go" },
         ]
     },
     {

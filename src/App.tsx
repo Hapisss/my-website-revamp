@@ -1,3 +1,4 @@
+import { Toaster } from 'react-hot-toast'
 import { About } from './components/organisms/about'
 import { Contact } from './components/organisms/contact'
 import { Education } from './components/organisms/education'
@@ -19,6 +20,16 @@ function App() {
       <Education />
       <Contact />
       <Footer />
+      <Toaster
+        position="bottom-center"
+        toastOptions={{
+          duration: 3000,
+          style: {
+            fontSize: '14px',
+          }
+        }}
+
+      />
     </div>
   )
 }

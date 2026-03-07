@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import toast from 'react-hot-toast';
 
 interface ContactInfo {
     icon: string;
@@ -28,6 +29,7 @@ const contactInfo: ContactInfo[] = [
 ];
 
 export function Contact() {
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -35,18 +37,37 @@ export function Contact() {
         message: ''
     });
 
-    const handleSubmit = (e: FormEvent) => {
+    const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
+        setIsSubmitting(true);
         // Handle form submission - you can integrate with EmailJS or other services
-        console.log('Form submitted:', formData);
-        alert('Thank you for your message! I will get back to you soon.');
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        const formData = new FormData(e.target as HTMLFormElement);
+        formData.append("access_key", import.meta.env.VITE_WEB3FORMS_ACCESS_KEY);
+
+        try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                body: formData
+            });
+            const data = await response.json();
+            if (data.success) {
+                toast.success('Thank you for your message! I will get back to you soon.');
+                setFormData({ name: '', email: '', subject: '', message: '' });
+            } else {
+                toast.error('Oops! Something went wrong. Please try again later.');
+            }
+        } catch (error) {
+            console.error("Form submission error:", error);
+            toast.error('An error occurred. Please check your connection and try again.');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
         <section id="contact" className="gradient-bg py-20">
             <div className="container">
-                <h2 className="section-title text-white!">Let's Work Together</h2>
+                <h2 className="text-4xl font-bold text-center mb-12 text-white">Let's Work Together</h2>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
                     {/* Contact Info */}
@@ -104,6 +125,7 @@ export function Contact() {
                             <input
                                 type="text"
                                 placeholder="Your Name"
+                                name='name'
                                 required
                                 value={formData.name}
                                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -112,6 +134,7 @@ export function Contact() {
                             <input
                                 type="email"
                                 placeholder="Your Email"
+                                name='email'
                                 required
                                 value={formData.email}
                                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -120,6 +143,7 @@ export function Contact() {
                             <input
                                 type="text"
                                 placeholder="Subject"
+                                name='subject'
                                 required
                                 value={formData.subject}
                                 onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
@@ -129,12 +153,24 @@ export function Contact() {
                                 placeholder="Your Message"
                                 rows={5}
                                 required
+                                name='message'
                                 value={formData.message}
                                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                                 className="w-full px-4 py-3 rounded-xl bg-white/90 focus:bg-white focus:outline-none focus:ring-2 focus:ring-white/50 transition-all resize-y min-h-[120px]"
                             />
-                            <button type="submit" className="btn btn-primary w-full">
-                                Send Message
+                            <button
+                                type="submit"
+                                disabled={isSubmitting}
+                                className="btn btn-primary w-full flex items-center justify-center gap-2"
+                            >
+                                {isSubmitting ? (
+                                    <>
+                                        <i className="fas fa-spinner fa-spin"></i>
+                                        Sending...
+                                    </>
+                                ) : (
+                                    'Send Message'
+                                )}
                             </button>
                         </form>
                     </div>

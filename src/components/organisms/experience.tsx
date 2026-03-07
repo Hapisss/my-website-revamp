@@ -10,7 +10,27 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
     {
-        title: "Fullstack Web Developer",
+        title: "Fullstack Developer",
+        company: "PT. Victoria Investama Tbk",
+        date: "October 2025 - Present",
+        description: "Develop and maintain internal web applications for accounting and booking systems using modern full-stack technologies, while overseeing IT infrastructure and supporting strategic initiatives.",
+        highlights: [
+            "Developed and maintained an internal accounting system web application using Angular for the front end and NestJS for the back end",
+            "Designed and developed a Meeting Room Booking System web application, utilizing React for the front end and Go for the back end.",
+            "Implemented and integrated RESTful APIs, ensuring data consistency between front-end and back-end services.",
+            "Collaborated with finance and internal stakeholders to translate accounting workflows into functional system features.",
+            "Assisted in planning and coordinating application enhancements, including gathering requirements and defining project timelines for upcoming internal projects.",
+            "Participated in research and information gathering for potential future IT projects and system improvements.",
+            "Maintained and monitored server data backup processes to ensure data availability and business continuity.",
+            "Supported IT procurement activities, including hardware and software needs assessment, vendor coordination, and documentation.",
+            "Attended IT seminars and technology-related events to stay informed about industry trends and potential solutions relevant to the organization.",
+            "Provided day-to-day office IT operational support, including basic troubleshooting for printers, laptops, and PCs to ensure smooth daily operations.",
+            "Assisted in non-technical operational tasks, such as summarizing meeting minutes (notulensi) and preparing structured scripts for AI narration or documentation purposes.",
+            "Worked directly under the President Director, supporting IT-related initiatives and cross-functional coordination."
+        ]
+    },
+    {
+        title: "Frontend Web Developer",
         company: "PT. Infosys Solusi Terpadu",
         date: "February 2023 - Present",
         description: "Developed and maintained frontend for Bank Jatim and Bank Victoria projects, delivering secure Internet Business Banking (IBB) interfaces and portal systems.",

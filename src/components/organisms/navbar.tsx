@@ -66,8 +66,8 @@ export function Navbar() {
         <nav className={`fixed top-0 left-0 right-0 z-50 bg-white bg-opacity-95 backdrop-blur-sm transition-shadow duration-300 ${isScrolled ? 'shadow-md' : ''}`}>
             <div className="container h-16 flex justify-between items-center">
                 {/* Logo */}
-                <a href="#home" className="text-xl font-bold gradient-text">
-                    Hafizh
+                <a href="#home" className="text-2xl font-bold gradient-text">
+                    Hapis
                 </a>
 
                 {/* Desktop Menu */}
@@ -76,7 +76,7 @@ export function Navbar() {
                         <a
                             key={link.href}
                             href={link.href}
-                            className={`nav-link ${activeSection === link.href.replace('#', '') ? 'active' : ''}`}
+                            className={`nav-link text-gray-700 ${activeSection === link.href.replace('#', '') ? 'active' : ''}`}
                         >
                             {link.label}
                         </a>
